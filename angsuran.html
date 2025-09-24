@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Angsuran Kredit Mobil</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f2f5;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 450px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+    }
+    label {
+      font-weight: 600;
+      color: #444;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0 20px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+      transition: border 0.3s;
+    }
+    input:focus {
+      border-color: #007bff;
+      outline: none;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .hasil {
+      margin-top: 25px;
+      padding: 20px;
+      background: #f8f9fa;
+      border-left: 5px solid #007bff;
+      border-radius: 8px;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .hasil h3 {
+      margin-top: 0;
+      color: #007bff;
+    }
+    .highlight {
+      font-size: 18px;
+      font-weight: bold;
+      color: #28a745;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Angsuran Kredit Mobil</h2>
+    
+    <label>Harga Mobil (OTR)</label>
+    <input type="number" id="otr" placeholder="Rp.">
+
+    <label>Down Payment (%)</label>
+    <input type="number" id="dp" placeholder="20%">
+
+    <label>Jangka Waktu (bulan)</label>
+    <input type="number" id="jangka" placeholder="12 Bulan">
+
+    <button onclick="hitungAngsuran()">Hitung Angsuran</button>
+
+    <div id="hasil" class="hasil" style="display:none;"></div>
+  </div>
+
+  <script>
+    function hitungAngsuran() {
+      let otr = parseFloat(document.getElementById("otr").value);
+      let dpPercent = parseFloat(document.getElementById("dp").value);
+      let jangka = parseInt(document.getElementById("jangka").value);
+
+      if (isNaN(otr) || isNaN(dpPercent) || isNaN(jangka)) {
+        alert("Harap isi semua data dengan benar!");
+        return;
+      }
+
+      let dp = otr * dpPercent / 100;
+      let pokokUtang = otr - dp;
+
+      // tentukan bunga
+      let bunga = 0;
+      if (jangka <= 12) {
+        bunga = 0.12;
+      } else if (jangka > 12 && jangka <= 24) {
+        bunga = 0.14;
+      } else {
+        bunga = 0.165;
+      }
+
+      let total = pokokUtang + (pokokUtang * bunga);
+      let angsuran = total / jangka;
+
+      document.getElementById("hasil").style.display = "block";
+      document.getElementById("hasil").innerHTML = `
+        <h3>Hasil Perhitungan</h3>
+        Harga Mobil (OTR): Rp ${otr.toLocaleString("id-ID")}<br>
+        Down Payment: Rp ${dp.toLocaleString("id-ID")} (${dpPercent}%)<br>
+        Pokok Utang: Rp ${pokokUtang.toLocaleString("id-ID")}<br>
+        Bunga: ${(bunga * 100).toFixed(1)}%<br>
+        Jangka Waktu: ${jangka} bulan<br>
+        <div class="highlight">Angsuran: Rp ${angsuran.toLocaleString("id-ID")} / Bulan</div>
+      `;
+    }
+  </script>
+</body>
+</html>
